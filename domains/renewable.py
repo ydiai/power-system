@@ -5,6 +5,7 @@ import pandapower as pp
 from pydantic import BaseModel, Field
 
 from .common import check, passed
+from .sld import SLD
 
 KEY, TITLE = "renewable", "再生能源與儲能"
 PV = [0, 0, 0, 0, 0, 0, .05, .2, .42, .62, .76, .84, .86, .82, .72, .56, .36, .15, .02, 0, 0, 0, 0, 0]
@@ -129,6 +130,32 @@ def baseline(p):
 
 
 def diagram(p, d):
-    return "\n".join([
-        "flowchart LR", '  G["台電 22.8kV"] -->|6 km| P["併接點"]', f'  P --> L["負載 {p["load_peak_kW"]} kW"]',
-        f'  PV["PV {d.pv_kwp:g} kWp"] --> P', f'  P <--> B["BESS {d.bess_kw:g} kW / {d.bess_kwh:g} kWh"]'])
+    s = SLD(820, 640, "再生能源與儲能併網 系統單線圖")
+    x = 410
+    s.grid(x, 75)
+    s.text(x + 30, 80, "台電 22.8 kV")
+    s.line((x, 95), (x, 240))
+    s.text(x + 14, 160, "配電線 6 km")
+    s.breaker(x, 195)
+    s.text(x + 18, 200, "併接斷路器")
+    s.bus(90, 730, 240, "22.8 kV 併接點匯流排")
+    for bx in (200, 410, 620):
+        s.line((bx, 240), (bx, 320))
+        s.breaker(bx, 280)
+    # 負載
+    s.line((200, 320), (200, 420))
+    s.load(200, 420)
+    s.texts(200, 480, ["工廠負載", f"{p['load_peak_kW']} kW  pf {p['load_pf']}"], anchor="middle")
+    # PV 與 BESS 各經升壓變壓器與變流器
+    for bx in (410, 620):
+        s.transformer(bx, 347)
+        s.line((bx, 374), (bx, 400))
+        s.converter(bx, 420)
+    s.line((410, 440), (410, 483))
+    s.pv(410, 500)
+    s.texts(410, 540, ["太陽光電", f"{d.pv_kwp:g} kWp", f"逆變器 pf {d.pv_power_factor:g}"], anchor="middle")
+    s.line((620, 440), (620, 485))
+    s.battery(620, 485)
+    s.texts(620, 540, ["儲能系統 (BESS)", f"PCS {d.bess_kw:g} kW", f"電池 {d.bess_kwh:g} kWh"], anchor="middle")
+    s.text(30, 620, "PV 與儲能的併接變壓器僅為示意，容量與阻抗未納入本次計算。")
+    return s.svg()

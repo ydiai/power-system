@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" font-family="Noto Sans CJK TC, Microsoft JhengHei, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="480" y="28" font-size="18" text-anchor="middle" font-weight="bold">69 kV 環路系統單線圖</text>
+<polyline points="400,110 560,110" fill="none" stroke="#000" stroke-width="6"/>
+<text x="396" y="115" font-size="13" text-anchor="end" font-weight="bold">BUS0</text>
+<polyline points="140,300 300,300" fill="none" stroke="#000" stroke-width="6"/>
+<text x="136" y="305" font-size="13" text-anchor="end" font-weight="bold">BUS1</text>
+<polyline points="180,560 340,560" fill="none" stroke="#000" stroke-width="6"/>
+<text x="176" y="565" font-size="13" text-anchor="end" font-weight="bold">BUS2</text>
+<polyline points="620,560 780,560" fill="none" stroke="#000" stroke-width="6"/>
+<text x="616" y="565" font-size="13" text-anchor="end" font-weight="bold">BUS3</text>
+<polyline points="660,300 820,300" fill="none" stroke="#000" stroke-width="6"/>
+<text x="656" y="305" font-size="13" text-anchor="end" font-weight="bold">BUS4</text>
+<rect x="460" y="42" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="460,52 470,42" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="460,62 480,42" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="460,72 490,42" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="460,82 500,42" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="480,82 480,110" fill="none" stroke="#000" stroke-width="2"/>
+<text x="510" y="66" font-size="13" text-anchor="start">主變電所 (平衡匯流排) 1.03 pu</text>
+<polyline points="435,110 435,150 265,260 265,300" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="427" y="124" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="427,124 443,140" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="427,140 443,124" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="257" y="270" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="257,270 273,286" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="257,286 273,270" fill="none" stroke="#000" stroke-width="2"/>
+<text x="336" y="205" font-size="13" text-anchor="end">L1: ACSR_240</text>
+<text x="336" y="222" font-size="13" text-anchor="end">20 km</text>
+<polyline points="265,300 265,340 215,520 215,560" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="257" y="314" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="257,314 273,330" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="257,330 273,314" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="207" y="530" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="207,530 223,546" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="207,546 223,530" fill="none" stroke="#000" stroke-width="2"/>
+<text x="198" y="472" font-size="13" text-anchor="end">L2: ACSR_240</text>
+<text x="198" y="489" font-size="13" text-anchor="end">17 km</text>
+<polyline points="338,560 338,605 622,605 622,560" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="330" y="574" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="330,574 346,590" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="330,590 346,574" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="614" y="574" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="614,574 630,590" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="614,590 630,574" fill="none" stroke="#000" stroke-width="2"/>
+<text x="480" y="628" font-size="13" text-anchor="middle">L3: ACSR_240</text>
+<text x="480" y="645" font-size="13" text-anchor="middle">11 km</text>
+<polyline points="745,560 745,520 695,340 695,300" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="737" y="530" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="737,530 753,546" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="737,546 753,530" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="687" y="314" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="687,314 703,330" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="687,330 703,314" fill="none" stroke="#000" stroke-width="2"/>
+<text x="762" y="472" font-size="13" text-anchor="start">L4: ACSR_240</text>
+<text x="762" y="489" font-size="13" text-anchor="start">18 km</text>
+<polyline points="695,300 695,260 525,150 525,110" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="687" y="270" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="687,270 703,286" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="687,286 703,270" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="517" y="124" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="517,124 533,140" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="517,140 533,124" fill="none" stroke="#000" stroke-width="2"/>
+<text x="624" y="205" font-size="13" text-anchor="start">L5: ACSR_240</text>
+<text x="624" y="222" font-size="13" text-anchor="start">20 km</text>
+<polyline points="210,300 210,362" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="210,362 210,382" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="201,382 219,382 210,398" fill="#000"/>
+<text x="204" y="414" font-size="13" text-anchor="middle">22 MW</text>
+<text x="204" y="431" font-size="13" text-anchor="middle">8 Mvar</text>
+<polyline points="290,300 290,362" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="290,362 290,380" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="276,380 304,380" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="276,389 304,389" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="290,389 290,402" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="278,402 302,402" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="282,407 298,407" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="286,412 294,412" fill="none" stroke="#000" stroke-width="2"/>
+<text x="290" y="430" font-size="13" text-anchor="middle">4 Mvar</text>
+<polyline points="250,560 250,622" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="250,622 250,642" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="241,642 259,642 250,658" fill="#000"/>
+<text x="244" y="674" font-size="13" text-anchor="middle">18 MW</text>
+<text x="244" y="691" font-size="13" text-anchor="middle">9 Mvar</text>
+<polyline points="330,560 330,622" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="330,622 330,640" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="316,640 344,640" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="316,649 344,649" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="330,649 330,662" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="318,662 342,662" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="322,667 338,667" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="326,672 334,672" fill="none" stroke="#000" stroke-width="2"/>
+<text x="330" y="690" font-size="13" text-anchor="middle">4.5 Mvar</text>
+<polyline points="690,560 690,622" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="690,622 690,642" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="681,642 699,642 690,658" fill="#000"/>
+<text x="684" y="674" font-size="13" text-anchor="middle">24 MW</text>
+<text x="684" y="691" font-size="13" text-anchor="middle">13 Mvar</text>
+<polyline points="770,560 770,622" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="770,622 770,640" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="756,640 784,640" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="756,649 784,649" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="770,649 770,662" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="758,662 782,662" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="762,667 778,667" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="766,672 774,672" fill="none" stroke="#000" stroke-width="2"/>
+<text x="770" y="690" font-size="13" text-anchor="middle">6.5 Mvar</text>
+<polyline points="755,300 755,362" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="755,362 755,382" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="746,382 764,382 755,398" fill="#000"/>
+<text x="749" y="414" font-size="13" text-anchor="middle">12 MW</text>
+<text x="749" y="431" font-size="13" text-anchor="middle">16 Mvar</text>
+<polyline points="810,300 810,362" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="810,362 810,380" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="796,380 824,380" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="796,389 824,389" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="810,389 810,402" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="798,402 822,402" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="802,407 818,407" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="806,412 814,412" fill="none" stroke="#000" stroke-width="2"/>
+<text x="810" y="430" font-size="13" text-anchor="middle">8 Mvar</text>
+<polyline points="185,560 185,510 130,510" fill="none" stroke="#000" stroke-width="2"/>
+<circle cx="110" cy="510" r="20" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="110" y="516" font-size="17" text-anchor="middle" font-weight="bold">G</text>
+<text x="110" y="548" font-size="13" text-anchor="middle">40 MW</text>
+<text x="110" y="565" font-size="13" text-anchor="middle">1.03 pu</text>
+<text x="30" y="725" font-size="13" text-anchor="start">暫態穩定另以單機無限匯流排模型檢討 (H=3.6 s, 雙回線 X=0.41 pu)，未畫於本圖。</text>
+<text x="30" y="742" font-size="13" text-anchor="start">故障清除時間：3 週波</text>
+</svg>

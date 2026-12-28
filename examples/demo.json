@@ -1,0 +1,243 @@
+{
+  "title": "示範：22.8kV 受電系統單線圖",
+  "buses": [
+    {
+      "id": "HA",
+      "name": "22kV BUS-A",
+      "volt_v": 22800,
+      "dc": false
+    },
+    {
+      "id": "HB",
+      "name": "22kV BUS-B",
+      "volt_v": 22800,
+      "dc": false
+    },
+    {
+      "id": "MV",
+      "name": "3.45kV SWGR",
+      "volt_v": 3450,
+      "dc": false
+    },
+    {
+      "id": "LA",
+      "name": "380V BUS-A",
+      "volt_v": 380,
+      "dc": false
+    },
+    {
+      "id": "LB",
+      "name": "380V BUS-B",
+      "volt_v": 380,
+      "dc": false
+    },
+    {
+      "id": "EG",
+      "name": "EDG PANEL",
+      "volt_v": 380,
+      "dc": false
+    },
+    {
+      "id": "EM",
+      "name": "緊急盤 EMDP",
+      "volt_v": 380,
+      "dc": false
+    },
+    {
+      "id": "ADP",
+      "name": "ADP",
+      "volt_v": 380,
+      "dc": false
+    },
+    {
+      "id": "UP",
+      "name": "UPS PANEL",
+      "volt_v": 380,
+      "dc": false
+    },
+    {
+      "id": "DC",
+      "name": "DDP (DC)",
+      "volt_v": 110,
+      "dc": true
+    }
+  ],
+  "sources": [
+    {
+      "bus": "HA",
+      "kind": "utility",
+      "name": "台電 1 回",
+      "fault_mva": 500
+    },
+    {
+      "bus": "HB",
+      "kind": "utility",
+      "name": "台電 2 回",
+      "fault_mva": 500
+    },
+    {
+      "bus": "EG",
+      "kind": "generator",
+      "name": "柴油發電機",
+      "kva": 750
+    },
+    {
+      "bus": "DC",
+      "kind": "battery",
+      "name": "蓄電池組",
+      "ah": 200
+    }
+  ],
+  "links": [
+    {
+      "frm": "HA",
+      "to": "HB",
+      "kind": "tie",
+      "name": "母聯",
+      "normally_open": true
+    },
+    {
+      "frm": "HB",
+      "to": "MV",
+      "kind": "transformer",
+      "name": "TR-3"
+    },
+    {
+      "frm": "HA",
+      "to": "LA",
+      "kind": "transformer",
+      "name": "TR-1",
+      "kva": 2000
+    },
+    {
+      "frm": "HB",
+      "to": "LB",
+      "kind": "transformer",
+      "name": "TR-2",
+      "kva": 2000
+    },
+    {
+      "frm": "LA",
+      "to": "LB",
+      "kind": "tie",
+      "name": "母聯",
+      "normally_open": true
+    },
+    {
+      "frm": "LA",
+      "to": "EM",
+      "kind": "ats",
+      "name": ""
+    },
+    {
+      "frm": "EG",
+      "to": "EM",
+      "kind": "ats",
+      "name": "",
+      "normally_open": true
+    },
+    {
+      "frm": "EM",
+      "to": "UP",
+      "kind": "ups",
+      "name": "UPS"
+    },
+    {
+      "frm": "LB",
+      "to": "ADP",
+      "kind": "feeder",
+      "name": ""
+    },
+    {
+      "frm": "EM",
+      "to": "DC",
+      "kind": "charger",
+      "name": "充電器"
+    }
+  ],
+  "loads": [
+    {
+      "bus": "MV",
+      "name": "冰水主機",
+      "kw": 800,
+      "kind": "motor"
+    },
+    {
+      "bus": "MV",
+      "name": "大型水泵",
+      "kw": 400,
+      "kind": "motor"
+    },
+    {
+      "bus": "LA",
+      "name": "動力盤 MCC-1",
+      "kw": 450,
+      "kind": "load"
+    },
+    {
+      "bus": "LA",
+      "name": "電容器組",
+      "kw": 300,
+      "kind": "capacitor"
+    },
+    {
+      "bus": "LB",
+      "name": "動力盤 MCC-2",
+      "kw": 400,
+      "kind": "load"
+    },
+    {
+      "bus": "ADP",
+      "name": "照明插座",
+      "kw": 120,
+      "kind": "load"
+    },
+    {
+      "bus": "ADP",
+      "name": "空調送風",
+      "kw": 90,
+      "kind": "motor"
+    },
+    {
+      "bus": "EM",
+      "name": "消防泵",
+      "kw": 110,
+      "kind": "motor"
+    },
+    {
+      "bus": "EM",
+      "name": "緊急照明",
+      "kw": 60,
+      "kind": "load"
+    },
+    {
+      "bus": "UP",
+      "name": "資訊機房",
+      "kw": 40,
+      "kind": "load"
+    },
+    {
+      "bus": "UP",
+      "name": "號誌控制",
+      "kw": 20,
+      "kind": "load"
+    },
+    {
+      "bus": "DC",
+      "name": "保護電驛控制電源",
+      "kw": 5,
+      "kind": "load"
+    },
+    {
+      "bus": "DC",
+      "name": "斷路器操作電源",
+      "kw": 8,
+      "kind": "load"
+    }
+  ],
+  "assumptions": [
+    "電壓、容量與負載皆為示範假設值",
+    "ADP 按交流分電盤、DDP 按直流分電盤",
+    "母聯平時開啟"
+  ]
+}

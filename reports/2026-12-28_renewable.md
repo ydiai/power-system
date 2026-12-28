@@ -25,14 +25,8 @@
   }
 }
 ```
-## 單線圖
-```mermaid
-flowchart LR
-  G["台電 22.8kV"] -->|6 km| P["併接點"]
-  P --> L["負載 2400 kW"]
-  PV["PV 720 kWp"] --> P
-  P <--> B["BESS 384 kW / 960 kWh"]
-```
+## 系統單線圖
+![系統單線圖](2026-12-28_renewable_sld.svg)
 ## 設計值
 ```json
 {

@@ -7,6 +7,7 @@ import pandapower.shortcircuit as sc
 from pydantic import BaseModel, Field
 
 from .common import check
+from .sld import SLD
 from .tables import CABLES, DERATING, ICU_KA, TRANSFORMERS
 
 KEY, TITLE = "protection", "短路與保護協調"
@@ -139,7 +140,31 @@ def baseline(p):
 
 def diagram(p, d):
     c = p["feeder_cable"]
-    return "\n".join([
-        "flowchart TD", f'  G["22.8kV 電源 {p["source_fault_MVA_max"]} MVA"] --> T["TR {p["transformer_kVA"]} kVA"]',
-        f'  T -->|"主 CB {d.main_icu_ka}kA, Is={d.main_pickup_a:g}A"| B["380V 匯流排"]',
-        f'  B -->|"分路 CB {d.feeder_icu_ka}kA, Is={d.feeder_pickup_a:g}A"| P["分電盤 ({c["runs"]}x{c["mm2"]}mm2, {c["length_m"]}m)"]'])
+    s = SLD(760, 700, "短路與保護協調 系統單線圖")
+    x = 260
+    s.grid(x, 75)
+    s.texts(x + 34, 70, ["22.8 kV 電源", f"短路容量 {p['source_fault_MVA_min']}~{p['source_fault_MVA_max']} MVA"])
+    s.line((x, 95), (x, 148))
+    s.transformer(x, 175)
+    s.texts(x + 34, 170, [f"TR {p['transformer_kVA']} kVA  Dyn", f"22.8kV/380V  %Z={p['transformer_pct_Z']}"])
+    s.line((x, 202), (x, 330))
+    s.breaker(x, 260)
+    s.texts(x + 24, 232, [f"主 CB  Icu {d.main_icu_ka} kA",
+                          f"LT: Is={d.main_pickup_a:g} A, TMS={d.main_tms:g}",
+                          f"ST: {d.main_short_time_pickup_a:g} A / {d.main_short_time_delay_s:g} s",
+                          f"負載電流 {p['main_load_A']} A"])
+    s.bus(70, 690, 330, "380 V 主匯流排")
+    s.line((x, 330), (x, 530))
+    s.breaker(x, 385)
+    s.texts(x + 24, 362, [f"分路 CB  Icu {d.feeder_icu_ka} kA",
+                          f"LT: Is={d.feeder_pickup_a:g} A, TMS={d.feeder_tms:g}",
+                          f"INST: {d.feeder_inst_pickup_a:g} A / 0.03 s"])
+    s.text(x + 14, 475, f"電纜 {c['runs']}×{c['mm2']} mm²，{c['length_m']} m")
+    s.bus(170, 350, 530)
+    s.load(x, 530)
+    s.text(x, 590, f"分電盤 {p['feeder_load_A']} A", anchor="middle")
+    f = short_circuit(p)
+    s.texts(480, 312, [f"Ik3 max = {f['ik3_bus_ka']:.1f} kA", ])
+    s.texts(480, 352, [f"Ik2 min = {f['ik2min_bus_ka']:.1f} kA"])
+    s.texts(370, 525, [f"Ik3 max = {f['ik3_end_ka']:.1f} kA", f"Ik2 min = {f['ik2min_end_ka']:.1f} kA"])
+    return s.svg()

@@ -6,6 +6,7 @@ import pandapower as pp
 from pydantic import BaseModel, Field
 
 from .common import check, passed
+from .sld import SLD
 
 KEY, TITLE = "loadflow", "電力潮流與穩定度"
 CONDUCTORS = {  # 名稱: (R, X ohm/km, C nF/km, 熱容量 kA)
@@ -147,8 +148,49 @@ def baseline(p):
 
 
 def diagram(p, d):
-    lines = ["flowchart LR"]
-    for ln, c in zip(p["lines"], d.conductors):
-        lines.append(f'  B{ln["from"]}["BUS{ln["from"]}"] ---|"{c}, {ln["km"]}km"| B{ln["to"]}["BUS{ln["to"]}"]')
-    lines.append(f'  G["G {p["gen_mw"]}MW"] --- B2')
-    return "\n".join(lines)
+    s = SLD(960, 760, "69 kV 環路系統單線圖")
+    pos = {0: (480, 110), 1: (220, 300), 2: (260, 560), 3: (700, 560), 4: (740, 300)}
+    for b, (x, y) in pos.items():
+        s.bus(x - 80, x + 80, y)
+        s.text(x - 84, y + 5, f"BUS{b}", anchor="end", bold=True)
+    x0, y0 = pos[0]
+    s.grid(x0, 62)
+    s.line((x0, 82), (x0, y0))
+    s.text(x0 + 30, 66, f"主變電所 (平衡匯流排) {d.slack_vm_pu:g} pu")
+    for i, (ln, c) in enumerate(zip(p["lines"], d.conductors)):
+        (xa, ya), (xb, yb) = pos[ln["from"]], pos[ln["to"]]
+        off = 45 if xb > xa else -45
+        if ya == yb:
+            off = 78 if xb > xa else -78
+            pts = [(xa + off, ya), (xa + off, ya + 45), (xb - off, ya + 45), (xb - off, yb)]
+            lx, ly, anchor = (xa + xb) / 2, ya + 68, "middle"
+        else:
+            down = 1 if yb > ya else -1
+            pts = [(xa + off, ya), (xa + off, ya + 40 * down), (xb - off, yb - 40 * down), (xb - off, yb)]
+            lx, ly = (pts[1][0] + pts[2][0]) / 2, (pts[1][1] + pts[2][1]) / 2
+            left = lx < 480
+            lx, anchor = lx + (-14 if left else 14), "end" if left else "start"
+            if 0 not in (ln["from"], ln["to"]):  # 避開匯流排下方的負載標示
+                lx, ly = lx + (-28 if left else 28), ly + 42
+        s.line(*pts)
+        s.breaker(xa + off, ya + (22 if pts[1][1] > ya else -22))
+        s.breaker(xb - off, yb + (22 if pts[2][1] > yb else -22))
+        s.texts(lx, ly, [f"L{i + 1}: {c}", f"{ln['km']} km"], anchor=anchor)
+    for l, q in zip(p["loads"], d.capacitor_mvar):
+        x, y = pos[l["bus"]]
+        lx = x + 15 if l["bus"] == 4 else x - 10  # BUS4 右移，避開 L4 線路
+        s.line((lx, y), (lx, y + 62))
+        s.load(lx, y + 62)
+        s.texts(lx - 6, y + 114, [f"{l['mw']} MW", f"{l['mvar']} Mvar"], anchor="middle")
+        if q > 0:
+            s.line((x + 70, y), (x + 70, y + 62))
+            s.capacitor(x + 70, y + 62)
+            s.text(x + 70, y + 130, f"{q:g} Mvar", anchor="middle")
+    x, y = pos[2]
+    s.line((x - 75, y), (x - 75, y - 50), (x - 130, y - 50))
+    s.generator(x - 150, y - 50)
+    s.texts(x - 150, y - 12, [f"{p['gen_mw']} MW", f"{d.gen_vm_pu:g} pu"], anchor="middle")
+    st = p["stability"]
+    s.texts(30, 725, [f"暫態穩定另以單機無限匯流排模型檢討 (H={st['H_s']} s, 雙回線 X={st['X_each_line_pu']} pu)，未畫於本圖。",
+                      f"故障清除時間：{d.breaker_cycles} 週波"])
+    return s.svg()

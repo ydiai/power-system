@@ -28,13 +28,8 @@
   "curve": "t = TMS*0.14/((I/Is)^0.02 - 1)"
 }
 ```
-## 單線圖
-```mermaid
-flowchart TD
-  G["22.8kV 電源 500 MVA"] --> T["TR 750 kVA"]
-  T -->|"主 CB 25kA, Is=1063A"| B["380V 匯流排"]
-  B -->|"分路 CB 25kA, Is=273A"| P["分電盤 (2x60mm2, 60m)"]
-```
+## 系統單線圖
+![系統單線圖](2026-12-28_protection_sld.svg)
 ## 設計值
 ```json
 {

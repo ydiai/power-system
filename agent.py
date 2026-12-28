@@ -22,6 +22,8 @@ def prompt_for(mod, problem, history):
     text = (f"你是資深電力系統設計工程師。領域：{mod.TITLE}。\n"
             "請依題目提出符合所有 requirements 的設計，在合格前提下力求經濟。只回傳 schema 指定的欄位。\n"
             f"題目：{json.dumps(problem, ensure_ascii=False)}\n")
+    if getattr(mod, "KNOWLEDGE", ""):
+        text += f"\n設計與繪圖慣例(參考)：\n{mod.KNOWLEDGE}\n"
     for i, (design, fails) in enumerate(history, 1):
         text += f"\n第 {i} 版設計：{design.model_dump_json()}\n未通過：{json.dumps(fails, ensure_ascii=False)}\n"
     if history:
@@ -70,6 +72,7 @@ def run(domain, date, offline=False, rounds=5, llm=None):
             comment = llm.text(
                 "用繁體中文撰寫這份電力設計的『設計理由、取捨、風險、下一步』，400字內。"
                 "只能引用下列數值，不可自行計算或新增數值；未通過項目必須明說。\n"
+                + (getattr(mod, "KNOWLEDGE", "") + "\n")
                 + json.dumps({"problem": problem, "design": design.model_dump(),
                               "checks": [vars(c) for c in checks]}, ensure_ascii=False))
         except Exception as e:
@@ -84,13 +87,23 @@ def write_report(mod, date, problem, design, checks, metrics, source, attempts, 
     block = lambda o: "```json\n" + json.dumps(o, ensure_ascii=False, indent=2) + "\n```"
     md = [f"# {date} {mod.TITLE}設計", "",
           f"**結果：{'全部通過' if ok else '有項目未通過，不可採用'}**　｜　設計來源：{source}　｜　各輪未通過數：{attempts}",
-          "", "## 題目", block(brief), "## 單線圖", "```mermaid", mod.diagram(problem, design), "```",
+          "", "## 題目", block(brief), "## 系統單線圖", f"![系統單線圖]({date}_{mod.KEY}_sld.svg)",
           "## 設計值", block(design.model_dump()), "## 驗算", "", "| 項目 | 計算值 | 限制 | 判定 |", "|---|---|---|---|"]
     md += [f"| {c.name} | {c.value:g} | {c.limit.replace('|', '/')} | {'通過' if c.ok else '**不通過**'} |" for c in checks]
     md += ["", "## 計算結果", block(metrics), "## 設計說明 (AI 撰寫)", comment, "",
            "> 練習與初步評估用。設備參數為典型假設值，不可直接作為施工或送審依據。"]
     out = ROOT / "reports" / f"{date}_{mod.KEY}.md"
     out.parent.mkdir(exist_ok=True)
+    try:
+        svg = out.with_name(f"{date}_{mod.KEY}_sld.svg")
+        if hasattr(mod, "drawing"):  # 工程圖：同時輸出 DXF
+            drawing = mod.drawing({**problem, "date": date.isoformat()}, design)
+            svg.write_text(drawing.svg(), encoding="utf-8")
+            drawing.save_dxf(svg.with_suffix(".dxf"))
+        else:
+            svg.write_text(mod.diagram(problem, design), encoding="utf-8")
+    except Exception as e:  # 設計欄位異常時仍要保留驗算報告
+        md[md.index("## 系統單線圖") + 1] = f"（單線圖產生失敗：{e}）"
     out.write_text("\n".join(md), encoding="utf-8")
     print(f"報告：{out}")
     return out, ok

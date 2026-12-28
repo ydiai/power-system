@@ -5,6 +5,7 @@ from typing import List
 from pydantic import BaseModel, Field
 
 from .common import check, passed
+from .sld import SLD
 from .tables import BREAKERS_AT, CABLES, DERATING, ICU_KA, TRANSFORMERS
 
 KEY, TITLE = "distribution", "工業/建築配電"
@@ -111,8 +112,38 @@ def baseline(p):
 
 
 def diagram(p, d):
-    lines = ["flowchart TD", f'  G["台電 22.8kV"] --> T["變壓器 {d.transformer_kva} kVA"]',
-             f'  T --> B["380V 主匯流排 (Icu {d.main_icu_ka} kA)"]', f'  B --- C["電容器 {d.capacitor_kvar:g} kvar"]']
+    n = len(d.feeders)
+    w = max(760, 190 * (n + 1) + 80)
+    s = SLD(w, 650, "工業/建築配電 系統單線圖")
+    cx = w / 2
+    s.grid(cx, 75)
+    s.text(cx + 30, 80, "台電 22.8 kV 3φ 60 Hz")
+    s.line((cx, 95), (cx, 133))
+    s.breaker(cx, 120)
+    s.text(cx + 18, 125, "高壓主斷路器")
+    s.line((cx, 128), (cx, 163))
+    s.transformer(cx, 190)
+    z = TRANSFORMERS.get(d.transformer_kva, ("?",))[0]
+    s.texts(cx + 28, 184, [f"TR {d.transformer_kva} kVA", f"22.8kV/380V  %Z={z}"])
+    s.line((cx, 217), (cx, 290))
+    s.breaker(cx, 255)
+    s.texts(cx + 18, 253, ["主斷路器", f"Icu {d.main_icu_ka} kA"])
+    s.bus(40, w - 40, 290, "380 V 主匯流排")
+    by_name = {l["name"]: l for l in p["loads"]}
+    step = (w - 80) / (n + 1)
     for i, f in enumerate(d.feeders):
-        lines.append(f'  B -->|"{f.breaker_at}AT, {f.runs}x{f.cable_mm2}mm2"| L{i}["{f.name}"]')
-    return "\n".join(lines)
+        x = 40 + step * (i + 0.5)
+        s.line((x, 290), (x, 470))
+        s.breaker(x, 330)
+        s.text(x + 14, 335, f"{f.breaker_at} AT")
+        s.texts(x + 8, 390, [f"XLPE {f.runs}×{f.cable_mm2} mm²", f"L={by_name.get(f.name, {}).get('length_m', '?')} m"])
+        s.load(x, 470)
+        l = by_name.get(f.name, {})
+        s.texts(x, 530, [f.name, f"{l.get('kw', '?')} kW", f"pf {l.get('pf', '?')}  DF {l.get('demand_factor', '?')}"],
+                anchor="middle")
+    x = 40 + step * (n + 0.5)
+    s.line((x, 290), (x, 380))
+    s.breaker(x, 330)
+    s.capacitor(x, 380)
+    s.texts(x, 530, ["電容器組", f"{d.capacitor_kvar:g} kvar"], anchor="middle")
+    return s.svg()

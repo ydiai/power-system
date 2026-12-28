@@ -2,7 +2,10 @@ import datetime as dt
 import math
 import random
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from domains import DOMAINS, loadflow, protection  # noqa: E402
@@ -51,3 +54,42 @@ def test_feedback_loop_with_fake_llm(tmp_path, monkeypatch):
 
     out, ok = agent.run("distribution", date, llm=Fake())
     assert ok and "第 2 輪" in out.read_text(encoding="utf-8")
+
+
+def test_single_line_diagrams_are_valid_svg():
+    for mod in DOMAINS.values():
+        for seed in range(5):
+            p = mod.make_problem(random.Random(seed))
+            root = ET.fromstring(mod.diagram(p, mod.baseline(p)))
+            assert root.tag.endswith("svg")
+
+
+def test_substation_fault_current_and_dxf(tmp_path):
+    ezdxf = pytest.importorskip("ezdxf")
+    mod = DOMAINS["substation"]
+    p = mod.make_problem(random.Random(7))
+    d = mod.baseline(p)
+    checks, metrics = mod.evaluate(p, d)
+    assert passed(checks)
+    zs = 161 / (math.sqrt(3) * p["ik_max_ka"])  # ohm @161kV
+    z_tr = 0.1 * 161**2 / d.transformer_mva_onan
+    hand = 161 / (math.sqrt(3) * (zs + z_tr)) * (161 / 22)
+    assert abs(metrics["Ik_22kV_kA"] - hand) < 0.02
+    out = tmp_path / "s.dxf"
+    mod.drawing(p, d).save_dxf(out)
+    assert not ezdxf.readfile(out).audit().errors
+
+
+def test_swgr22_baseline_passes_and_dxf(tmp_path):
+    ezdxf = pytest.importorskip("ezdxf")
+    mod = DOMAINS["swgr22"]
+    for seed in range(200):
+        p = mod.make_problem(random.Random(seed))
+        d = mod.baseline(p)
+        checks, _ = mod.evaluate(p, d)
+        assert passed(checks), (seed, [c for c in checks if not passed([c])])
+    out = tmp_path / "s.dxf"
+    mod.drawing(p, d).save_dxf(out)
+    assert not ezdxf.readfile(out).audit().errors
+    weak = d.model_copy(update={"breaking_ka": 1.0})
+    assert not passed(mod.evaluate(p, weak)[0])
