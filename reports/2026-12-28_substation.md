@@ -1,6 +1,6 @@
 # 2026-12-28 161/22kV 主變電站設計
 
-**結果：全部通過**　｜　設計來源：內建基準解 (Gemini 呼叫失敗，本次未使用 AI)　｜　各輪未通過數：[]
+**結果：全部通過**　｜　設計來源：Gemini，第 1 輪　｜　各輪未通過數：[0]
 
 ## 題目
 ```json
@@ -46,7 +46,7 @@
   "ct_line_primary": 400,
   "ct_bus_primary": 400,
   "ct_xfmr_primary": 300,
-  "ct_metering_primary": 300,
+  "ct_metering_primary": 400,
   "hv_cable_mm2": 250,
   "lv_cables_per_phase": 3
 }
@@ -64,7 +64,7 @@
 | 線路 CT A | 400 | 359~3000 | 通過 |
 | 匯流排側 CT A | 400 | 359~3000 | 通過 |
 | 主變 bay CT A | 300 | 224~3000 | 通過 |
-| 計量 CT A | 300 | 224~1434 | 通過 |
+| 計量 CT A | 400 | 224~1434 | 通過 |
 | 161kV 電纜載流量 A | 450 | >= 359 | 通過 |
 | 22kV 電纜總載流量 A | 1500 | >= 1312 | 通過 |
 
@@ -82,6 +82,6 @@
 }
 ```
 ## 設計說明 (AI 撰寫)
-（文字說明產生失敗：400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}）
+（文字說明產生失敗：503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}）
 
 > 練習與初步評估用。設備參數為典型假設值，不可直接作為施工或送審依據。
