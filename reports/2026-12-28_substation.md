@@ -1,6 +1,6 @@
 # 2026-12-28 161/22kV 主變電站設計
 
-**結果：全部通過**　｜　設計來源：內建基準解 (offline)　｜　各輪未通過數：[0]
+**結果：全部通過**　｜　設計來源：內建基準解 (Gemini 呼叫失敗，本次未使用 AI)　｜　各輪未通過數：[]
 
 ## 題目
 ```json
@@ -82,6 +82,6 @@
 }
 ```
 ## 設計說明 (AI 撰寫)
-（offline 模式不產生文字說明）
+（文字說明產生失敗：400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}）
 
 > 練習與初步評估用。設備參數為典型假設值，不可直接作為施工或送審依據。
