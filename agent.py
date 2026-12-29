@@ -116,7 +116,15 @@ def main():
                     default=dt.datetime.now(ZoneInfo("Asia/Taipei")).date())
     ap.add_argument("--offline", action="store_true", help="不呼叫 API，用內建基準解")
     ap.add_argument("--rounds", type=int, default=5)
+    ap.add_argument("--topic", help="指定主題產生單線圖，例如 醫院、資料中心")
     a = ap.parse_args()
+    if a.topic:
+        import command
+        path, fails = command.render(command.topic_spec(a.topic))
+        command.report(path, fails)
+        if fails:
+            raise SystemExit("驗算有不通過項目，請看報告。")
+        return
     keys = list(DOMAINS)
     todo = keys if a.domain == "all" else [a.domain or keys[a.date.toordinal() % len(keys)]]
     results = [run(key, a.date, a.offline, a.rounds)[1] for key in todo]

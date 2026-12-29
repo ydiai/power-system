@@ -21,8 +21,17 @@
     python command.py "加一個 3.45kV 盤" --spec reports/某圖.json
     python command.py --spec examples/demo.json    # 不用 API key 的示範
 
+圖面含抽出式斷路器、CT/PT、保護電驛代號、NGR、ZCT、VFD/MS 與盤框 (典型配置，見 domains/drawing_rules.md)。
+示範：`python command.py --spec examples/plant.json`
+
 Gemini 只把指令轉成系統架構 (JSON)；容量、斷路器、電纜、故障電流與排版由 Python 處理。
 每次輸出 .svg、.dxf、.md (驗算) 與 .json (架構，可手改後重畫)。指令沒講的內容由 AI 假設，會列在圖面下方。
+
+## 指定主題
+    python agent.py --topic "半導體廠"     # 有 GEMINI_API_KEY：依主題設計
+    python agent.py --topic 醫院           # 沒有金鑰：內建範本 (醫院、資料中心、工廠、商辦大樓)
+
+GitHub 上：Actions -> daily-power-design -> Run workflow，在 topic 欄填主題。
 
 ## 本機執行
     pip install -r requirements.txt

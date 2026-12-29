@@ -7,11 +7,13 @@
 import argparse
 import datetime as dt
 import json
+import os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from domains.autosld import draw
 from domains.netspec import Spec, analyze, validate
+from topics import NAMES, template
 
 ROOT = Path(__file__).parent
 
@@ -24,12 +26,13 @@ PROMPT = """你是資深電力系統設計工程師。把使用者的指令轉�
 - UPS 用 link kind=ups；直流系統用 kind=charger 接到 dc=true 的 bus，蓄電池是該 bus 的 battery source。
 - ADP、DDP 等分電盤依指令與電壓建 bus；指令沒說明 ADP/DDP 為交流或直流時，自行判斷並寫入 assumptions。
 - 容量未指定填 0，由程式計算。指令沒給的負載、電壓、數量要合理假設，每一項都寫進 assumptions。
-- 不要自行計算電流、短路或斷路器規格。
+- 馬達有指定變頻或磁力開關時填 starter。
+- 不要自行計算電流、短路或斷路器規格；CT、PT、電驛、NGR 由程式依慣例繪製。
 """
 
 
 def build_spec(command, llm, previous=None, rounds=3):
-    prompt = PROMPT
+    prompt = PROMPT + "\n繪圖與設計慣例：\n" + (ROOT / "domains" / "drawing_rules.md").read_text(encoding="utf-8")
     if previous:
         prompt += f"\n目前架構：\n{previous.model_dump_json()}\n請依新指令修改，未提到的部分保持不變。\n"
     prompt += f"\n指令：{command}\n"
@@ -41,6 +44,24 @@ def build_spec(command, llm, previous=None, rounds=3):
         if not errors:
             return spec
     raise ValueError("架構仍不合理：" + "；".join(errors))
+
+
+TOPIC = ("主題：{}。請以資深工程師身分規劃此類場所完整且典型的電力系統 (受電、變壓器、低壓盤、重要負載、"
+         "備用電源與直流控制電源依場所需要配置)，title 填主題名稱加「電力系統單線圖」。")
+
+
+def topic_spec(topic, llm=None):
+    """指定主題。有 API key 由 Gemini 設計；否則用內建範本。"""
+    if llm is None and os.environ.get("GEMINI_API_KEY"):
+        from llm import Gemini
+        llm = Gemini()
+    if llm:
+        return build_spec(TOPIC.format(topic), llm)
+    spec = template(topic)
+    if spec is None:
+        raise SystemExit(f"沒有 GEMINI_API_KEY 時只支援內建主題：{NAMES}")
+    print("未設定 GEMINI_API_KEY，使用內建範本。")
+    return spec
 
 
 def render(spec, outdir=None, stem=None):
@@ -74,8 +95,12 @@ def report(path, fails):
 def main():
     ap = argparse.ArgumentParser(description="一句指令產生單線圖")
     ap.add_argument("command", nargs="?", help="指令；不給則進入互動模式")
+    ap.add_argument("--topic", help="指定主題，例如 醫院、資料中心")
     ap.add_argument("--spec", help="既有架構 JSON：單獨使用為重畫，搭配指令為修改")
     a = ap.parse_args()
+    if a.topic:
+        report(*render(topic_spec(a.topic)))
+        return
     spec = Spec.model_validate_json(Path(a.spec).read_text(encoding="utf-8")) if a.spec else None
     if spec and not a.command:
         report(*render(spec))

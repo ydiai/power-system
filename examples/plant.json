@@ -1,0 +1,171 @@
+{
+  "title": "示範：汽電廠電力系統單線圖",
+  "buses": [
+    {
+      "id": "H",
+      "name": "22.8kV SWGR",
+      "volt_v": 22800
+    },
+    {
+      "id": "G",
+      "name": "11.4kV SWGR",
+      "volt_v": 11400
+    },
+    {
+      "id": "MA",
+      "name": "3.45kV BUS-A",
+      "volt_v": 3450
+    },
+    {
+      "id": "MB",
+      "name": "3.45kV BUS-B",
+      "volt_v": 3450
+    },
+    {
+      "id": "LA",
+      "name": "400V BUS-A",
+      "volt_v": 400
+    },
+    {
+      "id": "LB",
+      "name": "400V BUS-B",
+      "volt_v": 400
+    }
+  ],
+  "sources": [
+    {
+      "bus": "H",
+      "kind": "utility",
+      "name": "台電受電",
+      "fault_mva": 500
+    },
+    {
+      "bus": "G",
+      "kind": "generator",
+      "name": "汽輪發電機",
+      "kva": 23800
+    }
+  ],
+  "links": [
+    {
+      "frm": "H",
+      "to": "G",
+      "kind": "transformer",
+      "name": "主變 TR-1",
+      "kva": 20000
+    },
+    {
+      "frm": "G",
+      "to": "MA",
+      "kind": "transformer",
+      "name": "TR-2A",
+      "kva": 6000,
+      "pct_z": 8
+    },
+    {
+      "frm": "G",
+      "to": "MB",
+      "kind": "transformer",
+      "name": "TR-2B",
+      "kva": 6000,
+      "pct_z": 8
+    },
+    {
+      "frm": "MA",
+      "to": "MB",
+      "kind": "tie",
+      "name": "母聯",
+      "normally_open": true
+    },
+    {
+      "frm": "MA",
+      "to": "LA",
+      "kind": "transformer",
+      "name": "TR-3A",
+      "kva": 1500
+    },
+    {
+      "frm": "MB",
+      "to": "LB",
+      "kind": "transformer",
+      "name": "TR-3B",
+      "kva": 1500
+    },
+    {
+      "frm": "LA",
+      "to": "LB",
+      "kind": "tie",
+      "name": "母聯",
+      "normally_open": true
+    }
+  ],
+  "loads": [
+    {
+      "bus": "MA",
+      "name": "鍋爐給水泵",
+      "kw": 1200,
+      "kind": "motor",
+      "starter": ""
+    },
+    {
+      "bus": "MA",
+      "name": "引風機",
+      "kw": 800,
+      "kind": "motor",
+      "starter": "vfd"
+    },
+    {
+      "bus": "MB",
+      "name": "冷卻水泵",
+      "kw": 800,
+      "kind": "motor",
+      "starter": ""
+    },
+    {
+      "bus": "MB",
+      "name": "送風機",
+      "kw": 600,
+      "kind": "motor",
+      "starter": "vfd"
+    },
+    {
+      "bus": "LA",
+      "name": "冷凝水泵",
+      "kw": 75,
+      "kind": "motor",
+      "starter": "vfd"
+    },
+    {
+      "bus": "LA",
+      "name": "油泵",
+      "kw": 45,
+      "kind": "motor",
+      "starter": "ms"
+    },
+    {
+      "bus": "LA",
+      "name": "照明及空調盤",
+      "kw": 200,
+      "kind": "load",
+      "starter": ""
+    },
+    {
+      "bus": "LB",
+      "name": "冷卻塔風扇",
+      "kw": 90,
+      "kind": "motor",
+      "starter": "ms"
+    },
+    {
+      "bus": "LB",
+      "name": "一般動力盤",
+      "kw": 250,
+      "kind": "load",
+      "starter": ""
+    }
+  ],
+  "assumptions": [
+    "容量與負載為示範假設值",
+    "3.45kV 與 400V 母聯平時開啟"
+  ]
+}

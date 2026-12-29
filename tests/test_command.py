@@ -62,3 +62,30 @@ def test_random_radial_systems_render(tmp_path):
                  sources=[{"bus": "b0", "kind": "utility", "name": "U"}])
         assert not validate(s), seed
         command.render(s, tmp_path, "r")
+
+
+def test_plant_example_has_protection_and_ngr(tmp_path):
+    ezdxf = pytest.importorskip("ezdxf")
+    s = Spec.model_validate_json((ROOT / "examples" / "plant.json").read_text(encoding="utf-8"))
+    path, fails = command.render(s, tmp_path, "p")
+    assert not fails, fails
+    svg = Path(f"{path}.svg").read_text(encoding="utf-8")
+    for tag in ("NGR 100A", "19.9 OHM", "65.8 OHM", "87G", "87T", "ZCT", "VFD", "MOF", "LT/ST/GF"):
+        assert tag in svg, tag
+    assert not ezdxf.readfile(f"{path}.dxf").audit().errors
+
+
+def test_topic_templates_and_llm_path(tmp_path, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    for name in ("醫院", "資料中心", "工廠", "商辦大樓"):
+        path, fails = command.render(command.topic_spec(name), tmp_path, name)
+        assert not fails, (name, [c.name for c in fails])
+    with pytest.raises(SystemExit):
+        command.topic_spec("遊樂園")
+
+    class Fake:
+        def design(self, prompt, schema):
+            assert "遊樂園" in prompt
+            return demo()
+
+    assert command.topic_spec("遊樂園", Fake()).buses

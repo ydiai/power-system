@@ -40,6 +40,7 @@ class Load(BaseModel):
     name: str
     kw: float = Field(description="kW；電容器/濾波器填 kvar")
     pf: float = Field(0, description="0=預設")
+    starter: Literal["", "vfd", "ms"] = Field("", description="馬達啟動方式：vfd 變頻器、ms 磁力開關、空白為直接出線")
 
 
 class Spec(BaseModel):
@@ -127,6 +128,21 @@ HV_A = [630, 1250, 1600, 2000, 2500, 3150, 4000]
 HV_KA = [12.5, 16, 20, 25, 31.5, 40, 50, 63]
 
 
+CT_STD = [50, 75, 100, 150, 200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 6000]
+NGR_A = 100
+
+
+def ct_ratio(i_load):
+    return up(CT_STD, 1.25 * i_load)
+
+
+def ngr_ohm(bus):
+    """3~15kV 中性點電阻接地 (限流 100A)；其他電壓回傳 None。"""
+    if bus.dc or not 1000 < bus.volt_v <= 15000:
+        return None
+    return bus.volt_v / math.sqrt(3) / NGR_A
+
+
 def up(seq, x):
     return next((v for v in seq if v >= x - 1e-9), seq[-1])
 
@@ -180,7 +196,7 @@ def analyze(s: Spec):
 
     checks, links, fault = [], {}, {}
     for i in order:
-        cands = []
+        cands, standby_mva = [], []
         for x in s.sources:
             if x.bus == i and x.kind == "utility":
                 v = bus[i].volt_v
@@ -198,7 +214,7 @@ def analyze(s: Spec):
                 z = k.pct_z or (10 if size >= 10000 else 6)
                 info = {"kva": size, "z": z}
                 if up_mva:
-                    cands.append(1 / (1 / up_mva + z / 100 / (size / 1000)))
+                    (standby_mva if k.normally_open else cands).append(1 / (1 / up_mva + z / 100 / (size / 1000)))
                 checks.append(check(f"{label} 負載率 %", 100 * kva[i] / size, kva[i] <= size, "<= 100", "加大變壓器"))
             elif k.kind in ("ups", "charger"):
                 size = k.kva or up(UPS_STD, max(kva[i] * 1.25, 5))
@@ -207,9 +223,9 @@ def analyze(s: Spec):
                 if not bus[i].dc:
                     cands.append(size / 1000 * 1.5)    # 靜態變流器限流約 1.5 倍
             elif up_mva:
-                cands.append(up_mva)
+                (standby_mva if k.normally_open else cands).append(up_mva)
             links[n] = info
-        fault[i] = max(cands, default=0)
+        fault[i] = max([sum(cands), *standby_mva])
     # 母聯：單側電源停用時由另一側供全部
     for k in s.links:
         if k.kind == "tie":
@@ -236,7 +252,8 @@ def analyze(s: Spec):
         info = links.setdefault(n, {})
         flow = info.get("kva") if k.kind == "transformer" else kva[k.to] / (0.9 if k.kind in ("ups", "charger") else 1)
         if k.kind == "tie":
-            flow = max(kva[k.frm], kva[k.to])
+            flow = max([kva[k.frm], kva[k.to]] + [links[m]["kva"] for m, t in enumerate(s.links)
+                                                if t.kind == "transformer" and t.to in (k.frm, k.to)])
         info["pri"] = breaker(amps(flow, a), max(ka[k.frm], ka[k.to] if k.kind == "tie" else 0), a)
         if k.kind == "transformer":
             info["sec"] = breaker(amps(flow, b), ka[k.to], b)
@@ -251,7 +268,12 @@ def analyze(s: Spec):
         loads.append({"amps": i, "breaker": br, "cable": cable(design_amps(i, br[1], b), b)})
     gens = {n: breaker(amps(x.kva, bus[x.bus]), ka[x.bus], bus[x.bus]) for n, x in enumerate(s.sources)
             if x.kind == "generator"}
-    utils = {n: breaker(amps(max(kva[x.bus], 1), bus[x.bus]), ka[x.bus], bus[x.bus])
+    supply = {i: max(kva[i], sum(links[n]["kva"] for n, k in enumerate(s.links)
+                                 if k.frm == i and k.kind == "transformer"), 1) for i in bus}
+    for k in s.links:                       # 母聯投入時單回受電供兩側
+        if k.kind == "tie":
+            supply[k.frm] = supply[k.to] = supply[k.frm] + supply[k.to]
+    utils = {n: breaker(amps(supply[x.bus], bus[x.bus]), ka[x.bus], bus[x.bus])
              for n, x in enumerate(s.sources) if x.kind == "utility"}
     # 匯流排額定：涵蓋負載 (含備用投入) 與各進線斷路器額定
     bus_a = {}
@@ -263,4 +285,4 @@ def analyze(s: Spec):
         hv = not bus[i].dc and bus[i].volt_v > 1000
         bus_a[i] = up(HV_A if hv else AT, max([amps(kva[i] + standby, bus[i]) * 1.25, 100, *incoming]))
     return {"kva": kva, "ka": ka, "bus_a": bus_a, "links": links, "loads": loads, "gens": gens, "utils": utils,
-            "checks": checks}
+            "checks": checks, "supply_kva": supply}
