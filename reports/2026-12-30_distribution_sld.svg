@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="650" viewBox="0 0 1030 650" font-family="Noto Sans CJK TC, Microsoft JhengHei, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="515" y="28" font-size="18" text-anchor="middle" font-weight="bold">工業/建築配電 系統單線圖</text>
+<rect x="495" y="55" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="495,65 505,55" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="495,75 515,55" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="495,85 525,55" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="495,95 535,55" fill="none" stroke="#000" stroke-width="1"/>
+<text x="545" y="80" font-size="13" text-anchor="start">台電 22.8 kV 3φ 60 Hz</text>
+<polyline points="515,95 515,133" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="507" y="112" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="507,112 523,128" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="507,128 523,112" fill="none" stroke="#000" stroke-width="2"/>
+<text x="533" y="125" font-size="13" text-anchor="start">高壓主斷路器</text>
+<polyline points="515,128 515,163" fill="none" stroke="#000" stroke-width="2"/>
+<circle cx="515" cy="180" r="17" fill="none" stroke="#000" stroke-width="2"/>
+<circle cx="515" cy="200" r="17" fill="none" stroke="#000" stroke-width="2"/>
+<text x="543" y="184" font-size="13" text-anchor="start">TR 750 kVA</text>
+<text x="543" y="201" font-size="13" text-anchor="start">22.8kV/380V  %Z=5.0</text>
+<polyline points="515,217 515,290" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="507" y="247" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="507,247 523,263" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="507,263 523,247" fill="none" stroke="#000" stroke-width="2"/>
+<text x="533" y="253" font-size="13" text-anchor="start">主斷路器</text>
+<text x="533" y="270" font-size="13" text-anchor="start">Icu 25 kA</text>
+<polyline points="40,290 990,290" fill="none" stroke="#000" stroke-width="6"/>
+<text x="40" y="281" font-size="13" text-anchor="start" font-weight="bold">380 V 主匯流排</text>
+<polyline points="135,290 135,470" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="127" y="322" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="127,322 143,338" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="127,338 143,322" fill="none" stroke="#000" stroke-width="2"/>
+<text x="149" y="335" font-size="13" text-anchor="start">150 AT</text>
+<text x="143" y="390" font-size="13" text-anchor="start">XLPE 1×60 mm²</text>
+<text x="143" y="407" font-size="13" text-anchor="start">L=100 m</text>
+<polyline points="135,470 135,490" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="126.0,490 144.0,490 135.0,506" fill="#000"/>
+<text x="135" y="530" font-size="13" text-anchor="middle">泵浦</text>
+<text x="135" y="547" font-size="13" text-anchor="middle">75 kW</text>
+<text x="135" y="564" font-size="13" text-anchor="middle">pf 0.84  DF 0.78</text>
+<polyline points="325,290 325,470" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="317" y="322" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="317,322 333,338" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="317,338 333,322" fill="none" stroke="#000" stroke-width="2"/>
+<text x="339" y="335" font-size="13" text-anchor="start">400 AT</text>
+<text x="333" y="390" font-size="13" text-anchor="start">XLPE 1×325 mm²</text>
+<text x="333" y="407" font-size="13" text-anchor="start">L=125 m</text>
+<polyline points="325,470 325,490" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="316.0,490 334.0,490 325.0,506" fill="#000"/>
+<text x="325" y="530" font-size="13" text-anchor="middle">冰水主機</text>
+<text x="325" y="547" font-size="13" text-anchor="middle">190 kW</text>
+<text x="325" y="564" font-size="13" text-anchor="middle">pf 0.75  DF 0.82</text>
+<polyline points="515,290 515,470" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="507" y="322" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="507,322 523,338" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="507,338 523,322" fill="none" stroke="#000" stroke-width="2"/>
+<text x="529" y="335" font-size="13" text-anchor="start">350 AT</text>
+<text x="523" y="390" font-size="13" text-anchor="start">XLPE 1×250 mm²</text>
+<text x="523" y="407" font-size="13" text-anchor="start">L=145 m</text>
+<polyline points="515,470 515,490" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="506.0,490 524.0,490 515.0,506" fill="#000"/>
+<text x="515" y="530" font-size="13" text-anchor="middle">生產線A</text>
+<text x="515" y="547" font-size="13" text-anchor="middle">165 kW</text>
+<text x="515" y="564" font-size="13" text-anchor="middle">pf 0.72  DF 0.81</text>
+<polyline points="705,290 705,470" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="697" y="322" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="697,322 713,338" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="697,338 713,322" fill="none" stroke="#000" stroke-width="2"/>
+<text x="719" y="335" font-size="13" text-anchor="start">400 AT</text>
+<text x="713" y="390" font-size="13" text-anchor="start">XLPE 1×325 mm²</text>
+<text x="713" y="407" font-size="13" text-anchor="start">L=75 m</text>
+<polyline points="705,470 705,490" fill="none" stroke="#000" stroke-width="2"/>
+<polygon points="696.0,490 714.0,490 705.0,506" fill="#000"/>
+<text x="705" y="530" font-size="13" text-anchor="middle">空壓機</text>
+<text x="705" y="547" font-size="13" text-anchor="middle">185 kW</text>
+<text x="705" y="564" font-size="13" text-anchor="middle">pf 0.76  DF 0.86</text>
+<polyline points="895,290 895,380" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="887" y="322" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="887,322 903,338" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="887,338 903,322" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="895,380 895,398" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="881,398 909,398" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="881,407 909,407" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="895,407 895,420" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="883,420 907,420" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="887,425 903,425" fill="none" stroke="#000" stroke-width="2"/>
+<polyline points="891,430 899,430" fill="none" stroke="#000" stroke-width="2"/>
+<text x="895" y="530" font-size="13" text-anchor="middle">電容器組</text>
+<text x="895" y="547" font-size="13" text-anchor="middle">300 kvar</text>
+</svg>
